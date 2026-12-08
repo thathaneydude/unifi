@@ -3,7 +3,7 @@ module github.com/thathaneydude/unifi
 go 1.26.0
 
 require (
-	github.com/coder/websocket v1.8.15
+	github.com/coder/websocket v1.8.16
 	github.com/getkin/kin-openapi v0.152.0
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/onsi/ginkgo/v2 v2.35.0
