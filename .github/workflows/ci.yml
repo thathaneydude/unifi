@@ -27,10 +27,10 @@ jobs:
     # "skipped" conclusion, which Renovate reads as passing — excluding the bot
     # would let dependency PRs automerge with no CI having run at all.
     #
-    # The Hephaestus agent App (the homelab software factory) is listed for the
+    # The Nexus App (the homelab's AI orchestration platform) is listed for the
     # same reason: its PRs must run CI, or its gate would read skipped checks as
     # passing. It gets no secrets here, and e2e below stays owner-only.
-    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-hephaestus-agent[bot]' }}
+    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-nexus[bot]' }}
     permissions:
       contents: read
     steps:
@@ -78,8 +78,8 @@ jobs:
   unit:
     name: unit tests
     runs-on: ubuntu-latest
-    # Owner + Renovate + Hephaestus apps, as in `verify` above.
-    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-hephaestus-agent[bot]' }}
+    # Owner + Renovate + the Nexus App, as in `verify` above.
+    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-nexus[bot]' }}
     permissions:
       contents: read
     steps:
@@ -107,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     # Owner-only, deliberately narrower than `verify`/`unit`: this is the only
     # job that can read the real-console credentials, so it does not run for
-    # Hephaestus's PRs or Renovate's dependency PRs — a freshly bumped third-party module never gets
+    # Nexus's PRs or Renovate's dependency PRs — a freshly bumped third-party module never gets
     # to execute against the live console. It skips there, and Renovate still
     # gates automerge on verify + unit + commit-lint.
     if: ${{ github.actor == github.repository_owner }}
@@ -141,10 +141,10 @@ jobs:
   commit-lint:
     name: commit lint
     runs-on: ubuntu-latest
-    # Owner + Renovate + Hephaestus apps, as in `verify` above. Renovate's own commits are
+    # Owner + Renovate + the Nexus App, as in `verify` above. Renovate's own commits are
     # conventional (`build(deps): ...`, configured in `repos/unifi.json5` in `thathaneydude/renovate`), so this
     # check is meaningful on its PRs rather than a formality.
-    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-hephaestus-agent[bot]' }}
+    if: ${{ github.actor == github.repository_owner || github.actor == 'renovate-thathaneydude[bot]' || github.actor == 'thathaneydude-nexus[bot]' }}
     permissions:
       contents: read
     steps:
