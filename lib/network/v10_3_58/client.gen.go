@@ -2647,7 +2647,37 @@ type ClientInterface interface {
 
 	// GetAclRulePage List ACL Rules
 	//
-	// $1c.
+	// Retrieve a paginated list of all ACL rules on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+	// |`action`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`protocolFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// </details>
 	//
 	// Corresponds with GET /v1/sites/{siteId}/acl-rules (the `GetAclRulePage` operationId).
 	GetAclRulePage(ctx context.Context, siteId openapi_types.UUID, params *GetAclRulePageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -2890,7 +2920,31 @@ type ClientInterface interface {
 
 	// GetDnsPolicyPage List DNS Policies
 	//
-	// $1d.
+	// Retrieve a paginated list of all DNS policies on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`domain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipv4Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipv6Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`targetDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`mailServerDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`text`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`serverDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipAddress`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ttlSeconds`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`priority`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`service`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`protocol`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`port`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`weight`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// </details>
 	//
 	// Corresponds with GET /v1/sites/{siteId}/dns/policies (the `GetDnsPolicyPage` operationId).
 	GetDnsPolicyPage(ctx context.Context, siteId openapi_types.UUID, params *GetDnsPolicyPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3498,7 +3552,27 @@ type ClientInterface interface {
 
 	// GetWifiBroadcastPage List Wifi Broadcasts
 	//
-	// $1e.
+	// Retrieve a paginated list of all Wifi Broadcasts on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+	// |`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+	// |`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// </details>
 	//
 	// Corresponds with GET /v1/sites/{siteId}/wifi/broadcasts (the `GetWifiBroadcastPage` operationId).
 	GetWifiBroadcastPage(ctx context.Context, siteId openapi_types.UUID, params *GetWifiBroadcastPageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3712,7 +3786,37 @@ func (c *Client) GetSiteOverviewPage(ctx context.Context, params *GetSiteOvervie
 
 // GetAclRulePage List ACL Rules
 //
-// $1c.
+// Retrieve a paginated list of all ACL rules on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+// |`action`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`protocolFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// </details>
 //
 // Corresponds with GET /v1/sites/{siteId}/acl-rules (the `GetAclRulePage` operationId).
 func (c *Client) GetAclRulePage(ctx context.Context, siteId openapi_types.UUID, params *GetAclRulePageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -4205,7 +4309,31 @@ func (c *Client) GetAdoptedDeviceLatestStatistics(ctx context.Context, siteId op
 
 // GetDnsPolicyPage List DNS Policies
 //
-// $1d.
+// Retrieve a paginated list of all DNS policies on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`domain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipv4Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipv6Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`targetDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`mailServerDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`text`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`serverDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipAddress`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ttlSeconds`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`priority`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`service`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`protocol`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`port`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`weight`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// </details>
 //
 // Corresponds with GET /v1/sites/{siteId}/dns/policies (the `GetDnsPolicyPage` operationId).
 func (c *Client) GetDnsPolicyPage(ctx context.Context, siteId openapi_types.UUID, params *GetDnsPolicyPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -5383,7 +5511,27 @@ func (c *Client) GetWansOverviewPage(ctx context.Context, siteId openapi_types.U
 
 // GetWifiBroadcastPage List Wifi Broadcasts
 //
-// $1e.
+// Retrieve a paginated list of all Wifi Broadcasts on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+// |`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+// |`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+// </details>
 //
 // Corresponds with GET /v1/sites/{siteId}/wifi/broadcasts (the `GetWifiBroadcastPage` operationId).
 func (c *Client) GetWifiBroadcastPage(ctx context.Context, siteId openapi_types.UUID, params *GetWifiBroadcastPageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -9936,7 +10084,37 @@ type ClientWithResponsesInterface interface {
 
 	// GetAclRulePageWithResponse List ACL Rules
 	//
-	// $1c.
+	// Retrieve a paginated list of all ACL rules on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+	// |`action`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`protocolFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+	// |`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// </details>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10201,7 +10379,31 @@ type ClientWithResponsesInterface interface {
 
 	// GetDnsPolicyPageWithResponse List DNS Policies
 	//
-	// $1d.
+	// Retrieve a paginated list of all DNS policies on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`domain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipv4Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipv6Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`targetDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`mailServerDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`text`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`serverDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ipAddress`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`ttlSeconds`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`priority`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`service`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`protocol`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`port`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// |`weight`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+	// </details>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -10871,7 +11073,27 @@ type ClientWithResponsesInterface interface {
 
 	// GetWifiBroadcastPageWithResponse List Wifi Broadcasts
 	//
-	// $1e.
+	// Retrieve a paginated list of all Wifi Broadcasts on a site.
+	//
+	// <details>
+	// <summary>Filterable properties (click to expand)</summary>
+	//
+	// |Name|Type|Allowed functions|
+	// |-|-|-|
+	// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`enabled`|`BOOLEAN`|`eq` `ne`|
+	// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+	// |`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+	// |`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+	// |`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// |`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+	// |`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+	// |`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+	// </details>
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -16590,7 +16812,37 @@ func (c *ClientWithResponses) GetSiteOverviewPageWithResponse(ctx context.Contex
 
 // GetAclRulePageWithResponse List ACL Rules
 //
-// $1c.
+// Retrieve a paginated list of all ACL rules on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`description`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn` `like`|
+// |`action`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`index`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`protocolFilter`|`SET(STRING)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`networkId`|`UUID`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`enforcingDeviceFilter.deviceIds`|`SET(UUID)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`sourceFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`sourceFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`sourceFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`destinationFilter.type`|`STRING`|`isNull` `isNotNull` `eq` `ne` `in` `notIn`|
+// |`destinationFilter.ipAddressesOrSubnets`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.portFilter`|`SET(INTEGER)`|`isNull` `isNotNull` `contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.networkIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.macAddresses`|`SET(STRING)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`destinationFilter.prefixLength`|`INTEGER`|`isNull` `isNotNull` `eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// </details>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -17005,7 +17257,31 @@ func (c *ClientWithResponses) GetAdoptedDeviceLatestStatisticsWithResponse(ctx c
 
 // GetDnsPolicyPageWithResponse List DNS Policies
 //
-// $1d.
+// Retrieve a paginated list of all DNS policies on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`domain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipv4Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipv6Address`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`targetDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`mailServerDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`text`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`serverDomain`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ipAddress`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`ttlSeconds`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`priority`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`service`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`protocol`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`port`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// |`weight`|`INTEGER`|`eq` `ne` `gt` `ge` `lt` `le` `in` `notIn`|
+// </details>
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -18017,7 +18293,27 @@ func (c *ClientWithResponses) GetWansOverviewPageWithResponse(ctx context.Contex
 
 // GetWifiBroadcastPageWithResponse List Wifi Broadcasts
 //
-// $1e.
+// Retrieve a paginated list of all Wifi Broadcasts on a site.
+//
+// <details>
+// <summary>Filterable properties (click to expand)</summary>
+//
+// |Name|Type|Allowed functions|
+// |-|-|-|
+// |`type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`id`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`enabled`|`BOOLEAN`|`eq` `ne`|
+// |`name`|`STRING`|`eq` `ne` `in` `notIn` `like`|
+// |`broadcastingFrequenciesGHz`|`SET(DECIMAL)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`metadata.origin`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`network.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+// |`network.networkId`|`UUID`|`eq` `ne` `in` `notIn`|
+// |`securityConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+// |`broadcastingDeviceFilter.type`|`STRING`|`eq` `ne` `in` `notIn` `isNull` `isNotNull`|
+// |`broadcastingDeviceFilter.deviceIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`broadcastingDeviceFilter.deviceTagIds`|`SET(UUID)`|`contains` `containsAny` `containsAll` `containsExactly`|
+// |`hotspotConfiguration.type`|`STRING`|`eq` `ne` `in` `notIn`|
+// </details>
 //
 // Returns a wrapper object for the known response body format(s).
 //
